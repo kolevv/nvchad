@@ -68,4 +68,5 @@ vim.opt.fillchars:append {
   foldopen = vim.fn.nr2char(0xeab4),
   foldclose = vim.fn.nr2char(0xeab6),
   foldsep = " ",
+  diff = "╱", -- hatched filler lines in side-by-side diffs, like VSCode
 }

@@ -27,6 +27,16 @@ return {
         find_files = {
           no_ignore = true,
         },
+        -- Enter opens the file in a new tab, straight into the side-by-side diff view.
+        git_status = {
+          mappings = (function()
+            local function open_in_diff(prompt_bufnr)
+              require("telescope.actions").select_tab(prompt_bufnr)
+              require("utils.gitdiff").open_when_attached(vim.api.nvim_get_current_buf())
+            end
+            return { i = { ["<CR>"] = open_in_diff }, n = { ["<CR>"] = open_in_diff } }
+          end)(),
+        },
       },
     },
   },
